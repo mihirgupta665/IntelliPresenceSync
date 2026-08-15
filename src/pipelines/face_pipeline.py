@@ -94,19 +94,41 @@ def predict_attendance(class_image_np):
     for encoding in encodings:
         if len(all_students) >= 2:   
             predicted_id = int(clf.predict([encoding])[0])
+            # Get confidence scores from classifier
+            probabilities = clf.predict_proba([encoding])[0]
+            confidence = np.max(probabilities)
         else: # len = 1 as len = 0 is handled in function get_trained_model
-            predicted_id = int(all_students[0])  
+            predicted_id = int(all_students[0])
+            confidence = 1.0
 
         # obtaining exact correct embedding for further validation
         student_embedding = X_train[y_train.index(predicted_id)]
 
         # numpy linalg has the capabilities to perform operations even on embeddings i.e. vectors also on lists or array converted to np.array()
-        best_match_score = np.linalg.norm(student_embedding - encoding) # thia also handle len 1 encoding of static predicted auto id 1
+        best_match_score = np.linalg.norm(student_embedding - encoding)
 
-        resemblance_threshold = 0.6
+        # Balanced validation: prioritize accuracy for actual matches while filtering clear false positives
+        resemblance_threshold = 0.55
+        min_confidence = 0.60
 
-        if best_match_score <= resemblance_threshold:
+        if best_match_score <= resemblance_threshold and confidence >= min_confidence:
             detected_student[predicted_id] = True
+        elif best_match_score <= 0.50 and len(all_students) >= 2:
+            # Very strong match (distance <= 0.50) should be accepted even with moderate confidence
+            if len(all_students) >= 2:
+                # Verify it's clearly the best match
+                distances = []
+                for student_id in all_students:
+                    student_emb = X_train[y_train.index(student_id)]
+                    dist = np.linalg.norm(student_emb - encoding)
+                    distances.append((student_id, dist))
+                
+                distances.sort(key=lambda x: x[1])
+                
+                if distances[0][0] == predicted_id:
+                    detected_student[predicted_id] = True
+            else:
+                detected_student[predicted_id] = True
 
     # returning matched studends i> dictionary predicted_ids of students matched , ii> list of all students ids of all students in database (student_ids of database), iii> total no. of students in the image (length of all encodings array)
     return detected_student, all_students, len(encodings)
