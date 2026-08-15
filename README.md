@@ -1,157 +1,960 @@
-# 🎓 IntelliPresenceSync (AI-Powered Smart Attendance Platform)
+<h1 align="center">
+IntelliPresenceSync
+</h1>
 
-[![Streamlit App](https://static.streamlit.io/badge_svg.svg)](https://intellipresencesync-mihirlegacy.streamlit.app/)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://www.python.org/)
-[![Database](https://img.shields.io/badge/Database-Supabase%20%2F%20PostgreSQL-green.svg)](https://supabase.com/)
-[![Aesthetics](https://img.shields.io/badge/Theme-Warm%20Cream%20%26%20Gold-amber.svg)](#)
+<p align="center">
 
-**IntelliPresenceSync** is an enterprise-grade, AI-driven attendance tracking and synchronization web application. Designed to replace traditional roll calls, it leverages advanced **computer vision** for facial recognition and **deep learning audio analysis** for speaker identification to log student attendance seamlessly. 
+<img src="static/banner.png" width="100%" alt="IntelliPresenceSync Banner">
 
-The entire system integrates with **Supabase (PostgreSQL)**, runs a secure custom light-theme styling system immune to browser dark-mode distortions, and is fully responsive on mobile devices.
+</p>
+
+<h3 align="center">
+AI-Powered Smart Attendance Platform for Modern Classrooms
+</h3>
+
+<p align="center">
+Face Recognition • Voice Biometrics • QR Enrollment • Cloud Synchronization
+</p>
+
+<p align="center">
+
+<a href="https://intelli-presence-sync-landing-dashb.vercel.app/">
+<img src="https://img.shields.io/badge/🌐_Landing_Dashboard-Live-black?style=for-the-badge&logo=vercel">
+</a>
+
+<a href="https://intellipresencesync-mihirlegacy.streamlit.app/">
+<img src="https://img.shields.io/badge/🤖_AI_Attendance-Live-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white">
+</a>
+
+<a href="https://github.com/mihirgupta665/IntelliPresenceSync">
+<img src="https://img.shields.io/badge/🤖_AI_Repository-GitHub-181717?style=for-the-badge&logo=github">
+</a>
+
+<a href="https://github.com/mihirgupta665/IntelliPresenceSync_LandingDashboard">
+<img src="https://img.shields.io/badge/🌐_Landing_Repository-GitHub-181717?style=for-the-badge&logo=github">
+</a>
+
+<a href="static/IntelliPresenceSyncVideo.mp4">
+<img src="https://img.shields.io/badge/🎥_Full_Demo-View-red?style=for-the-badge&logo=video">
+</a>
+
+</p>
+
+<p align="center">
+
+<img src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white">
+
+<img src="https://img.shields.io/badge/Framework-Streamlit-FF4B4B?logo=streamlit&logoColor=white">
+
+<img src="https://img.shields.io/badge/Backend-Flask-000000?logo=flask">
+
+<img src="https://img.shields.io/badge/Database-Supabase-3ECF8E?logo=supabase&logoColor=white">
+
+<img src="https://img.shields.io/badge/Computer_Vision-dlib-blue">
+
+<img src="https://img.shields.io/badge/Machine_Learning-Scikit--Learn-orange">
+
+<img src="https://img.shields.io/badge/Voice_AI-Resemblyzer-purple">
+
+<img src="https://img.shields.io/badge/License-MIT-success">
+
+</p>
 
 ---
 
-## 🚀 Key Features
+<p align="center">
 
-*   **Dual-Biometric Verification:** Supports both photo-based facial validation and voice-signature identification.
-*   **Face Recognition Pipeline:** Captures classroom pictures, extracts face encodings using `dlib` (128-D vectors), and runs an in-memory support vector machine (`SVM`) classifier trained on enrolled student profiles.
-*   **Voice Verification & Bulk Auditing:** Uses `resemblyzer` (deep speaker embedding encoder) and `librosa` to extract 256-dimensional voiceprints. Features silence-based segment splitting (`librosa.effects.split`) to automatically recognize multiple speakers speaking in sequence from a single bulk classroom audio recording.
-*   **Aesthetic & Color Stabilization System:** Custom CSS bindings lock the UI to a premium cream layout. Built-in `color-scheme` blockades prevent browser automatic dark-mode plugins from breaking input fields, labels, buttons, dialog boxes, and toaster notifications.
-*   **Timezone Consistency:** Natively reads, parses, logs, and groups records in **Indian Standard Time (IST)**, eliminating timezone shift issues when deployed on global cloud servers.
+<img src="static/IntelliPresenceSyncGif.gif" width="100%" alt="IntelliPresenceSync Project Demonstration">
+
+</p>
 
 ---
 
-## 🛠️ Technology Stack
+## 📑 Table of Contents
 
-| Category | Technologies / Libraries Used |
-| :--- | :--- |
-| **Frontend & UI** | [Streamlit](https://streamlit.io/) (v1.60+), Custom Vanilla CSS, HTML5, Google Fonts |
-| **Database & Auth** | [Supabase](https://supabase.com/) (PostgreSQL), `bcrypt` (Secure Credential Hashing) |
-| **Computer Vision** | `dlib` (Frontal Face Detector & Shape Predictor), `face_recognition_models` (128-D embeddings), `scikit-learn` (SVC Linear Classifier) |
-| **Audio Processing** | `resemblyzer` (Deep Speaker Embedding Encoder), `librosa` (WAV preprocessing, Silence Detection, Waveform Splitting) |
-| **Utilities & Assets**| `segno` (Dynamic QR Code Generation), `pillow` (Image Manipulation), `httpx` / `ssl` |
+* [Overview](#-overview)
+* [Why IntelliPresenceSync?](#-why-intellipresencesync)
+* [Project Ecosystem](#-project-ecosystem)
+* [Project Highlights](#-project-highlights)
+* [Core Features](#-core-features)
+* [Live Demonstration](#-live-demonstration)
+* [Project Walkthrough](#-project-walkthrough)
+* [Screenshot Gallery](#-screenshot-gallery)
+* [System Architecture](#-system-architecture)
+* [AI Workflow](#-ai-attendance-workflow)
+* [Technology Stack](#-technology-stack)
+* [AI Pipeline](#-artificial-intelligence-pipeline)
+* [Repository Structure](#-repository-structure)
+* [Getting Started](#-getting-started)
+* [Deployment](#-deployment)
+* [Roadmap](#-roadmap)
+* [Key Learnings](#-key-learnings)
+* [Acknowledgements](#-acknowledgements)
+* [Author](#-author)
 
 ---
 
-## 📂 Folder Structure
+# 📖 Overview
 
-The project follows a modular, separation-of-concerns pattern:
+**IntelliPresenceSync** is an end-to-end AI-powered attendance management ecosystem designed to modernize classroom attendance through intelligent biometric verification.
 
-```directory
-IntelliPresenceSync/
-├── .streamlit/
-│   └── config.toml          # Streamlit theme locking configuration
-├── src/
-│   ├── components/          # Reusable UI modals and dialog elements
-│   │   ├── dialog_add_photo.py       # Modal for capturing student registration photos
-│   │   ├── dialog_attendance_result.py# Dialog confirming recognized attendance entries
-│   │   ├── dialog_auto_enroll.py     # Classroom QR-code auto enrollment confirm modal
-│   │   ├── dialog_create_subject.py  # Modal for teachers to define new courses
-│   │   ├── dialog_enroll.py          # Modal for manual student class enrollments
-│   │   ├── dialog_share_subject.py   # Modal showing course enrollment QR codes
-│   │   ├── dialog_voice_attendance.py# Voice-record capture and comparison modal
-│   │   ├── footer.py                 # Responsive footer layouts
-│   │   ├── header.py                 # Header containing home navigation links
-│   │   └── subject_card.py           # Custom cards representing student courses
-│   ├── database/            # Supabase postgres handlers and utilities
-│   │   ├── config.py                 # Supabase client setup
-│   │   └── db.py                     # CRUD database functions (students, subjects, logs)
-│   ├── pipelines/           # AI Core Models
-│   │   ├── face_pipeline.py          # Facial extraction (dlib) + SVM classifier
-│   │   └── voice_pipeline.py         # Voice pre-processing (librosa) + speaker identification (resemblyzer)
-│   ├── screens/             # Primary Application Views
-│   │   ├── home_screen.py            # Welcome portal with role selector (Teacher/Student)
-│   │   ├── student_screen.py         # Student dashboard (registration, course enrollments)
-│   │   └── teacher_screen.py         # Teacher dashboard (course manager, attendance reports, logs)
-│   └── ui/                  # Global styling system
-│       └── base_layout.py            # CSS overrides, colors, responsive media queries
-├── app.py                   # Main entry point of the Streamlit application
-├── requirements.txt         # Production dependency list
-└── README.md                # Project documentation
+Instead of relying on traditional roll calls, the platform combines **Computer Vision**, **Voice Biometrics**, **QR-Based Enrollment**, and **Cloud Synchronization** to create a streamlined attendance workflow for students and educators.
+
+The ecosystem consists of two integrated applications:
+
+### 🌐 Landing Dashboard
+
+A professional **Flask-based product website** that introduces IntelliPresenceSync, presents its features and technology, explains the user journey, and provides direct navigation to the AI attendance platform.
+
+### 🤖 AI Attendance System
+
+A **Streamlit-based AI application** where students register and enroll in subjects while teachers can manage classrooms, conduct attendance using facial or voice verification, and review attendance records.
+
+Both applications work together with **Supabase PostgreSQL** as the centralized cloud database.
+
+---
+
+# ❓ Why IntelliPresenceSync?
+
+Traditional classroom attendance can introduce several practical challenges.
+
+| Traditional Approach          | IntelliPresenceSync         |
+| ----------------------------- | --------------------------- |
+| Manual roll calls             | AI-assisted attendance      |
+| Proxy attendance concerns     | Biometric verification      |
+| Time-consuming verification   | Automated recognition       |
+| Manual record management      | Centralized cloud storage   |
+| Repeated enrollment processes | QR-based subject enrollment |
+| Limited accessibility         | Web-based experience        |
+
+Students complete a one-time registration process using their **facial and voice information**.
+
+Teachers can subsequently verify attendance through:
+
+* 📸 Classroom photographs
+* 🎙️ Sequential voice recordings
+
+Verified attendance records are then synchronized with **Supabase PostgreSQL** for centralized management and retrieval.
+
+---
+
+# 🚀 Project Ecosystem
+
+```text
+                         IntelliPresenceSync
+                                │
+                 ┌──────────────┴──────────────┐
+                 │                             │
+                 ▼                             ▼
+       Landing Dashboard             AI Attendance System
+             Flask                        Streamlit
+                 │                             │
+                 │                     ┌───────┴───────┐
+                 │                     │               │
+                 │                     ▼               ▼
+                 │              Face Recognition   Voice Biometrics
+                 │                     │               │
+                 │                     └───────┬───────┘
+                 │                             │
+                 └──────────────┬──────────────┘
+                                ▼
+                       Supabase PostgreSQL
+                                │
+                                ▼
+                  Attendance Records & Management
 ```
 
 ---
 
-## ⚙️ Architecture & Data Flow
+# ✨ Project Highlights
+
+* Dual-biometric attendance verification
+* Face recognition for classroom photographs
+* Deep-learning speaker identification
+* Dynamic QR-based subject enrollment
+* Student and teacher dashboards
+* Attendance history and record management
+* Supabase cloud database integration
+* Responsive custom interface
+* Dedicated product landing dashboard
+* Modular AI pipeline architecture
+* Separate production deployments for both applications
+
+---
+
+# ⭐ Core Features
+
+| Feature                      | Description                                                                                                                   |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 📸 **Face Recognition**      | Recognizes multiple enrolled students from classroom photographs using facial embeddings and machine learning classification. |
+| 🎙️ **Voice Biometrics**     | Identifies registered speakers using deep-learning voice embeddings and similarity matching.                                  |
+| 📲 **QR Enrollment**         | Allows students to enroll into subjects through dynamically generated QR codes or invitation links.                           |
+| 👨‍🏫 **Teacher Dashboard**  | Provides subject management, attendance processing, and attendance record access.                                             |
+| 👨‍🎓 **Student Dashboard**  | Provides student registration, subject enrollment, and profile-related functionality.                                         |
+| ☁️ **Cloud Synchronization** | Stores student information, biometric embeddings, subjects, and attendance records through Supabase PostgreSQL.               |
+| 📱 **Responsive Interface**  | Designed to provide a consistent experience across different screen sizes.                                                    |
+| 🔐 **Authentication**        | Uses password hashing with `bcrypt` for credential protection.                                                                |
+
+---
+
+# 🎥 Live Demonstration
+
+| Resource                        | Link                                                                                            |
+| ------------------------------- | ----------------------------------------------------------------------------------------------- |
+| 🌐 Landing Dashboard            | [Open Live Dashboard](https://intelli-presence-sync-landing-dashb.vercel.app/)                  |
+| 🤖 AI Attendance Platform       | [Launch AI Application](https://intellipresencesync-mihirlegacy.streamlit.app/)                 |
+| 🎥 Full Project Demo            | [View Demo Video](static/IntelliPresenceSyncVideo.mp4)                                          |
+| 🤖 AI Application Repository    | [View GitHub Repository](https://github.com/mihirgupta665/IntelliPresenceSync)                  |
+| 🌐 Landing Dashboard Repository | [View GitHub Repository](https://github.com/mihirgupta665/IntelliPresenceSync_LandingDashboard) |
+
+---
+
+# 🎬 Project Walkthrough
+
+The complete demonstration follows the IntelliPresenceSync workflow from platform introduction and student enrollment to AI-powered attendance verification and attendance record management.
+
+### Demonstration Flow
+
+**Landing Dashboard → Student Registration → Subject Enrollment → Teacher Dashboard → Face Attendance / Voice Attendance → Attendance Records**
+
+The project demonstration video is available here:
+
+<p align="center">
+
+<a href="static/IntelliPresenceSyncVideo.mp4">
+<img src="https://img.shields.io/badge/▶_Watch_Full_Project_Demonstration-IntelliPresenceSync-red?style=for-the-badge">
+</a>
+
+</p>
+
+---
+
+# 📸 Screenshot Gallery
+
+The following gallery presents the complete user journey through IntelliPresenceSync.
+
+Each section contains a single full-width screenshot to preserve visual clarity and storytelling.
+
+---
+
+# 🌐 Landing Dashboard
+
+The Landing Dashboard acts as the public-facing product experience.
+
+It introduces IntelliPresenceSync, explains the problem being addressed, presents the major features, walks through the user journey, and showcases the technology behind the system.
+
+## 🏠 Home
+
+<p align="center">
+
+<img src="static/img/demo/snap-landing-page-1-Home.png" width="100%" alt="IntelliPresenceSync Landing Dashboard Home">
+
+</p>
+
+---
+
+## 📖 Application Overview
+
+<p align="center">
+
+<img src="static/img/demo/snap-landing-page-2-Application-Overview.png" width="100%" alt="IntelliPresenceSync Application Overview">
+
+</p>
+
+---
+
+## ✨ Innovative Features
+
+<p align="center">
+
+<img src="static/img/demo/snap-landing-page-3-Innovative-Features.png" width="100%" alt="IntelliPresenceSync Innovative Features">
+
+</p>
+
+---
+
+## 🚀 User Journey
+
+<p align="center">
+
+<img src="static/img/demo/snap-landing-page-4-Journey.png" width="100%" alt="IntelliPresenceSync User Journey">
+
+</p>
+
+---
+
+## 🛠 Technology Stack
+
+<p align="center">
+
+<img src="static/img/demo/snap-landing-page-5-Tech-Stack.png" width="100%" alt="IntelliPresenceSync Technology Stack">
+
+</p>
+
+---
+
+# 👨‍🎓 Student Workflow
+
+The student workflow focuses on one-time registration and subject enrollment.
+
+Students can create their profile, enroll into available subjects, and provide the biometric information required for future attendance verification.
+
+## Step 1 — Student Login
+
+<p align="center">
+
+<img src="static/img/demo/snap-student-flow-1-login.png" width="100%" alt="Student Login">
+
+</p>
+
+---
+
+## Step 2 — Subject Enrollment
+
+<p align="center">
+
+<img src="static/img/demo/snap-student-flow-2-enroll.png" width="100%" alt="Student Subject Enrollment">
+
+</p>
+
+---
+
+## Step 3 — Student Dashboard
+
+<p align="center">
+
+<img src="static/img/demo/snap-student-flow-3-dashboard.png" width="100%" alt="Student Dashboard">
+
+</p>
+
+---
+
+# 👩‍🏫 Teacher Workflow
+
+The teacher workflow provides the tools required to create and manage subjects, enroll students, conduct AI-powered attendance, and review stored attendance records.
+
+## Step 1 — Teacher Login
+
+<p align="center">
+
+<img src="static/img/demo/snap-teacher-flow-1-login.png" width="100%" alt="Teacher Login">
+
+</p>
+
+---
+
+## Step 2 — Teacher Dashboard
+
+<p align="center">
+
+<img src="static/img/demo/snap-teacher-flow-2-dashboard.png" width="100%" alt="Teacher Dashboard">
+
+</p>
+
+---
+
+## Step 3 — Create Subject
+
+<p align="center">
+
+<img src="static/img/demo/snap-teacher-flow-3-create-course.png" width="100%" alt="Create Subject">
+
+</p>
+
+---
+
+## Step 4 — Share QR Code / Invite Link
+
+<p align="center">
+
+<img src="static/img/demo/snap-teacher-flow-4-share_qr_or_link.png" width="100%" alt="Share QR Code or Invitation Link">
+
+</p>
+
+---
+
+## Step 5 — Voice Attendance
+
+<p align="center">
+
+<img src="static/img/demo/snap-teacher-flow-5.1-voice_attendance.png" width="100%" alt="Voice Biometric Attendance">
+
+</p>
+
+---
+
+## Step 6 — Face Recognition Attendance
+
+<p align="center">
+
+<img src="static/img/demo/snap-teacher-flow-5.2-photo-attendance.png" width="100%" alt="Face Recognition Attendance">
+
+</p>
+
+---
+
+## Step 7 — Attendance Records
+
+<p align="center">
+
+<img src="static/img/demo/snap-teacher-flow-5-see-stored-records.png" width="100%" alt="Attendance Records">
+
+</p>
+
+---
+
+# 🏗️ System Architecture
+
+IntelliPresenceSync uses two application layers connected through a centralized cloud database.
+
+The Flask dashboard acts as the product-facing entry point, while the Streamlit application handles student management, teacher workflows, biometric processing, and attendance operations.
 
 ```mermaid
 flowchart TD
-    subgraph Enrollment
-        A[Student UI] -->|Upload Photo / Audio| B(Face / Voice Pipelines)
-        B -->|Extract 128-D Face & 256-D Voice Embeddings| C[(Supabase DB)]
-    end
-    
-    subgraph Attendance Verification
-        D[Teacher UI] -->|Capture Group Photo / Voice Audio| E(Biometric Processor)
-        C -->|Fetch Enrolled Student Embeddings| E
-        E -->|SVC Linear Classifier| F[Predict Present Student IDs]
-        E -->|Cosine Similarity on Split Audio Segments| G[Predict Present Student IDs]
-        F -->|Confirm & Save| H[(Supabase Attendance Logs)]
-        G -->|Confirm & Save| H
-    end
+
+A[Landing Dashboard<br>Flask]
+
+A --> B[AI Attendance Platform<br>Streamlit]
+
+B --> C1[Student Portal]
+
+B --> C2[Teacher Portal]
+
+C1 --> D1[Student Registration]
+
+C1 --> D2[Subject Enrollment]
+
+C2 --> D3[Face Recognition Attendance]
+
+C2 --> D4[Voice Biometric Attendance]
+
+C2 --> D5[Attendance Records]
+
+D1 --> E[(Supabase PostgreSQL)]
+
+D2 --> E
+
+D3 --> E
+
+D4 --> E
+
+D5 --> E
+
+E --> F[Student Profiles]
+
+E --> G[Subject Data]
+
+E --> H[Attendance Logs]
 ```
 
-### 1. Registration Flow
-1. **Student Registration:** Students sign up, select their subject, and submit a photo + voice recording.
-2. **Feature Extraction:**
-    *   **Face:** `dlib` detects the face area, maps landmark locations, and computes a 128-dimensional vector descriptor.
-    *   **Voice:** `librosa` loads the WAV data, normalizes it via `resemblyzer` preprocessing, and generates a 256-dimensional voice embedding.
-3. **Database Storage:** The embeddings are saved as float arrays directly in PostgreSQL tables on Supabase.
+---
 
-### 2. Validation Flow
-1. **Classroom Scanning:** 
-    *   **Face:** The teacher uploads a group photo. The SVM model dynamically retrieves all student embeddings from the database, fits an in-memory classifier, and maps each recognized face in the photo to a student profile.
-    *   **Voice:** The teacher records a sequence of student voice check-ins. The audio stream is split by silence thresholds (`top_db=30`). The individual segments are mapped to the enrolled voice prints using dot-product cosine similarity.
-2. **IST Logging:** Validated present students are logged with a standardized timezone-aware IST ISO timestamp.
+# 🤖 AI Attendance Workflow
+
+The attendance engine combines two biometric pipelines.
+
+Students provide biometric samples during registration. These representations are then used during teacher-initiated attendance verification.
+
+```mermaid
+flowchart LR
+
+A[Student Registration]
+
+A --> B[Face Image]
+
+A --> C[Voice Sample]
+
+B --> D[Face Embedding]
+
+C --> E[Voice Embedding]
+
+D --> F[(Supabase)]
+
+E --> F
+
+F --> G[Teacher Starts Attendance]
+
+G --> H[Classroom Photo]
+
+G --> I[Voice Recording]
+
+H --> J[Face Recognition Pipeline]
+
+I --> K[Voice Recognition Pipeline]
+
+J --> L[Attendance Verification]
+
+K --> L
+
+L --> M[Attendance Records]
+
+M --> N[Reports & History]
+```
 
 ---
 
-## 💅 Styling and Responsive Design System
+# 🧠 Artificial Intelligence Pipeline
 
-The application applies sophisticated custom styling overrides inside `base_layout.py` to deliver a premium user experience:
-*   **Warm Palette:** Pure white card surfaces (`#FFFFFF`) overlaying a warm cream background (`#FEF5E7`) with dark gold accents (`#e8b582`) and deep navy text (`#081c36`).
-*   **Anti-Color Distortion:** Employs high-specificity selectors to lock dark text colors on paragraphs, input fields, labels, buttons, sidebars, toast notifications, expanders, and dividers.
-*   **Browser Auto-Dark Mode Immunity:** Applies `color-scheme: light !important` overrides to all inputs. This protects visual integrity from Google Chrome or Brave automatic dark inversion plugins, keeping text visible and eye toggles transparent.
-*   **Mobile-Fluid layout:** Under screen widths of `768px`, typography fonts scale down, buttons stretch to `100%` width, and stacked card columns obtain responsive margins/paddings.
+## 📸 Face Recognition
 
----
+The face pipeline uses facial embeddings and a machine-learning classifier to identify enrolled students.
 
-## 💻 Getting Started Locally
+### Pipeline
 
-### Prerequisites
-*   Python **3.10** or **3.11** (Highly recommended. Higher versions like 3.13/3.14 do not have pre-compiled wheels for scientific compilation libraries like `numba` and `dlib`).
-*   Git
+```text
+Classroom Image
+      ↓
+Face Detection
+      ↓
+Face Landmark Processing
+      ↓
+128-Dimensional Face Embedding
+      ↓
+SVM Classification
+      ↓
+Student Identification
+      ↓
+Attendance Record
+```
 
-### Installation
-1.  **Clone the Repository:**
-    ```bash
-    git clone https://github.com/mihirgupta665/IntelliPresenceSync.git
-    cd IntelliPresenceSync
-    ```
-2.  **Create and Activate a Virtual Environment:**
-    ```bash
-    python -m venv venv
-    # Windows:
-    .\venv\Scripts\activate
-    # macOS/Linux:
-    source venv/bin/activate
-    ```
-3.  **Install Dependencies:**
-    ```bash
-    pip install -r requirements.txt
-    ```
-4.  **Configure Environment Variables:**
-    Create a `.env` file or set database credentials for Supabase:
-    ```env
-    SUPABASE_URL="https://your-supabase-url.supabase.co"
-    SUPABASE_KEY="your-supabase-anon-key"
-    ```
-5.  **Run the Application:**
-    ```bash
-    python -m streamlit run app.py
-    ```
+### Components
+
+* Face detection
+* Facial landmark processing
+* 128-dimensional face embeddings
+* SVM-based classification
+* Multi-student recognition
 
 ---
 
-## 👥 Author
-*   **Mihir Gupta** - [GitHub Profile](https://github.com/mihirgupta665)
+## 🎙️ Voice Biometrics
+
+The voice pipeline uses deep speaker embeddings to identify registered students from voice recordings.
+
+### Pipeline
+
+```text
+Voice Recording
+      ↓
+Audio Preprocessing
+      ↓
+Silence Detection
+      ↓
+Audio Segmentation
+      ↓
+256-Dimensional Speaker Embedding
+      ↓
+Cosine Similarity Matching
+      ↓
+Speaker Identification
+      ↓
+Attendance Record
+```
+
+### Components
+
+* Voice recording
+* Audio preprocessing
+* Silence-based segmentation
+* 256-dimensional speaker embeddings
+* Cosine similarity matching
+* Sequential speaker identification
+
+---
+
+# 🛠️ Technology Stack
+
+| Category                 | Technologies                                |
+| ------------------------ | ------------------------------------------- |
+| **Programming Language** | Python                                      |
+| **Landing Dashboard**    | Flask, HTML5, CSS3, JavaScript              |
+| **AI Application**       | Streamlit                                   |
+| **Computer Vision**      | dlib, face_recognition_models, Scikit-Learn |
+| **Voice Biometrics**     | Resemblyzer, Librosa                        |
+| **Database**             | Supabase PostgreSQL                         |
+| **Authentication**       | bcrypt                                      |
+| **QR Generation**        | Segno                                       |
+| **Image Processing**     | Pillow                                      |
+| **Deployment**           | Vercel, Streamlit Community Cloud           |
+| **Version Control**      | Git & GitHub                                |
+
+---
+
+# ☁️ Cloud Infrastructure
+
+Supabase PostgreSQL provides the centralized persistence layer for the attendance ecosystem.
+
+The application uses the database for managing:
+
+* Student profiles
+* Subject information
+* Enrollments
+* Biometric embeddings
+* Attendance records
+* Attendance history
+
+The deployed applications communicate with the cloud database to maintain synchronized application data.
+
+---
+
+# 📌 System Modules
+
+| Module                           | Purpose                                            |
+| -------------------------------- | -------------------------------------------------- |
+| 🌐 **Landing Dashboard**         | Product presentation and application gateway       |
+| 👨‍🎓 **Student Portal**         | Student registration, enrollment, and dashboard    |
+| 👩‍🏫 **Teacher Portal**         | Subject management and attendance operations       |
+| 📸 **Face Recognition Engine**   | Classroom image-based student verification         |
+| 🎙️ **Voice Recognition Engine** | Speaker-based student verification                 |
+| ☁️ **Cloud Database**            | Centralized application persistence                |
+| 📊 **Attendance Records**        | Attendance history and stored verification results |
+
+---
+
+# 📂 Repository Structure
+
+IntelliPresenceSync is organized as **two separate repositories** that together form one complete project ecosystem.
+
+### 🤖 AI Attendance System
+
+Repository:
+
+https://github.com/mihirgupta665/IntelliPresenceSync
+
+```text
+IntelliPresenceSync/
+│
+├── .streamlit/
+│   └── config.toml
+│
+├── src/
+│   ├── components/
+│   ├── database/
+│   ├── pipelines/
+│   ├── screens/
+│   └── ui/
+│
+├── app.py
+├── requirements.txt
+└── README.md
+```
+
+### 🌐 Landing Dashboard
+
+Repository:
+
+https://github.com/mihirgupta665/IntelliPresenceSync_LandingDashboard
+
+```text
+IntelliPresenceSync_LandingDashboard/
+│
+├── static/
+│   ├── css/
+│   ├── img/
+│   │   └── demo/
+│   ├── banner.png
+│   ├── IntelliPresenceSyncGif.gif
+│   └── IntelliPresenceSyncVideo.mp4
+│
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   ├── features.html
+│   ├── journey.html
+│   └── tech.html
+│
+├── app.py
+├── requirements.txt
+└── README.md
+```
+
+---
+
+# 🚀 Getting Started
+
+IntelliPresenceSync contains two applications, so each application can be run independently during local development.
+
+## Prerequisites
+
+* Python 3.10+
+* Git
+* Supabase account
+* Virtual environment
+
+---
+
+## 🤖 Run the AI Attendance System
+
+Clone the AI application:
+
+```bash
+git clone https://github.com/mihirgupta665/IntelliPresenceSync.git
+cd IntelliPresenceSync
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+### macOS / Linux
+
+```bash
+source venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure the required environment variables according to the application configuration.
+
+Run Streamlit:
+
+```bash
+streamlit run app.py
+```
+
+---
+
+# 🌐 Run the Landing Dashboard
+
+Clone the landing application separately:
+
+```bash
+git clone https://github.com/mihirgupta665/IntelliPresenceSync_LandingDashboard.git
+cd IntelliPresenceSync_LandingDashboard
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate the environment and install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run Flask:
+
+```bash
+python app.py
+```
+
+The landing dashboard runs locally at:
+
+```text
+http://127.0.0.1:5002
+```
+
+---
+
+# 🔐 Environment Configuration
+
+The AI attendance application uses Supabase credentials for cloud database connectivity.
+
+Create the required environment configuration according to your local setup.
+
+```env
+SUPABASE_URL=YOUR_SUPABASE_URL
+SUPABASE_KEY=YOUR_SUPABASE_ANON_KEY
+```
+
+**Never commit real credentials or secret keys to GitHub.**
+
+---
+
+# 🌍 Deployment
+
+The two applications are deployed independently while sharing the same project ecosystem.
+
+| Component               | Platform                  | Status |
+| ----------------------- | ------------------------- | ------ |
+| 🌐 Landing Dashboard    | Vercel                    | Live   |
+| 🤖 AI Attendance System | Streamlit Community Cloud | Live   |
+| ☁️ Database             | Supabase PostgreSQL       | Cloud  |
+
+### Live Applications
+
+**Landing Dashboard**
+
+https://intelli-presence-sync-landing-dashb.vercel.app/
+
+**AI Attendance System**
+
+https://intellipresencesync-mihirlegacy.streamlit.app/
+
+---
+
+# 🛣️ Roadmap
+
+## Completed
+
+* Face Recognition Attendance
+* Voice Biometric Attendance
+* QR-Based Subject Enrollment
+* Student Dashboard
+* Teacher Dashboard
+* Attendance Records
+* Supabase Cloud Synchronization
+* Responsive Interface
+* Flask Landing Dashboard
+* Streamlit AI Application
+* Vercel Deployment
+* Streamlit Community Cloud Deployment
+* Professional Project Documentation
+
+## Planned
+
+* Face Anti-Spoofing
+* Liveness Detection
+* Multi-Camera Attendance
+* Mobile Application
+* REST API
+* Docker Support
+* CI/CD Pipeline
+* Advanced Classroom Analytics
+* Email Notifications
+* Parent Portal
+* Classroom Heatmaps
+* Multi-Institution Support
+
+---
+
+# 💡 Key Learnings
+
+Building IntelliPresenceSync provided practical experience across the complete software development lifecycle.
+
+### Artificial Intelligence
+
+* Computer Vision
+* Facial Embeddings
+* Speaker Recognition
+* Machine Learning Classification
+* Audio Processing
+
+### Software Engineering
+
+* Modular Python Architecture
+* Flask Application Development
+* Streamlit Application Development
+* Database Integration
+* Authentication
+* Responsive UI Design
+
+### Deployment
+
+* Vercel Deployment
+* Streamlit Community Cloud
+* Supabase Cloud Database
+* Environment Configuration
+* Production Dependency Management
+
+### Product Development
+
+* System Architecture
+* User Experience Design
+* Technical Documentation
+* Project Demonstration
+* Portfolio Presentation
+
+---
+
+# 🙏 Acknowledgements
+
+IntelliPresenceSync builds upon the work of the open-source community.
+
+Special thanks to:
+
+* [Streamlit](https://streamlit.io/)
+* [Flask](https://flask.palletsprojects.com/)
+* [Supabase](https://supabase.com/)
+* [Scikit-Learn](https://scikit-learn.org/)
+* [Dlib](http://dlib.net/)
+* [Resemblyzer](https://github.com/resemble-ai/Resemblyzer)
+* [Librosa](https://librosa.org/)
+* [Pillow](https://python-pillow.org/)
+* [Segno](https://github.com/heuer/segno)
+
+---
+
+# 👨‍💻 Author
+
+<div align="center">
+
+<h2>Mihir Gupta</h2>
+
+<p>
+AI & Machine Learning Engineer • Full Stack Developer
+</p>
+
+<p>
+Building intelligent software solutions through Artificial Intelligence,
+Machine Learning, and modern software engineering.
+</p>
+
+</div>
+
+<p align="center">
+
+<a href="https://github.com/mihirgupta665">
+<img src="https://img.shields.io/badge/GitHub-mihirgupta665-181717?style=for-the-badge&logo=github">
+</a>
+
+<a href="https://www.linkedin.com/in/mihir-gupta-980173299/">
+<img src="https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin">
+</a>
+
+<a href="mailto:mihirgupta665@gmail.com">
+<img src="https://img.shields.io/badge/Email-Contact-D14836?style=for-the-badge&logo=gmail&logoColor=white">
+</a>
+
+</p>
+
+---
+
+# ⭐ Show Your Support
+
+If IntelliPresenceSync was useful, interesting, or inspiring, consider giving the project a ⭐ on GitHub.
+
+Your support helps the project reach more developers and encourages continued experimentation with AI-powered educational technology.
+
+---
+
+# 📜 License
+
+This project is licensed under the **MIT License**.
+
+---
+
+<div align="center">
+
+<h2>IntelliPresenceSync</h2>
+
+<p>
+<strong>Reimagining Classroom Attendance with Artificial Intelligence</strong>
+</p>
+
+<p>
+Face Recognition • Voice Biometrics • QR Enrollment • Cloud Synchronization
+</p>
+
+<br>
+
+<p>
+Built with Python, Artificial Intelligence, and a passion for creating smarter educational technology.
+</p>
+
+</div>
