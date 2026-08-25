@@ -1,3 +1,4 @@
+# Trigger Streamlit Cloud redeployment after branch restoration
 import streamlit as st
 from src.screens.home_screen import home_screen
 from src.screens.student_screen import student_screen
