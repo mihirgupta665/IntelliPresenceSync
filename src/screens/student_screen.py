@@ -89,9 +89,9 @@ def student_dashboard():
             stats = stats_map.get(sid, {"total": 0, "attended": 0})
 
             def unenroll_button():
-                if st.button("Unenroll from this course", type="tertiary", width="stretch", icon=":material/delete_forever:"):
+                if st.button("Unenroll from this course", type="tertiary", width="stretch", icon=":material/delete_forever:", key=f"unenroll_{sid}"):
                     unenroll_student_to_subject(student_id, sid)
-                    st.toast(f"Unenrolled from {sub["name"]} successfully")
+                    st.toast(f"Unenrolled from {sub['name']} successfully")
                     time.sleep(1)
                     st.rerun()
 
@@ -154,7 +154,7 @@ def student_screen():
         st.session_state.show_student_registration = False
 
     if photo_source and not st.session_state.show_student_registration:
-        img = np.array(Image.open(photo_source))
+        img = np.array(Image.open(photo_source).convert("RGB"))
 
         with st.spinner("AI is scanning..."):
             detected, all_ids, num_faces = predict_attendance(img)
@@ -203,7 +203,7 @@ def student_screen():
             if st.button("Create Account", type="primary"):
                 if new_name:
                     with st.spinner("Creating Profile..."):
-                        img = np.array(Image.open(photo_source))
+                        img = np.array(Image.open(photo_source).convert("RGB"))
                         encodings = get_face_embeddings(img)
                         if encodings:
                             face_emb = encodings[0].tolist()

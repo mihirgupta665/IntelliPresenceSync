@@ -32,7 +32,7 @@ def voice_attendance_dialog(selected_subject_id):
 
             candidates_dict = {
                 s["students"]["student_id"] : s["students"]["voice_embedding"]
-                for s in enrolled_students if s["students"].get("voice_embedding")
+                for s in enrolled_students if s.get("students") and s["students"].get("voice_embedding")
             }
 
             if not candidates_dict:
@@ -45,7 +45,7 @@ def voice_attendance_dialog(selected_subject_id):
                 print(type(audio_data))
                 return
 
-            audio_bytes = audio_data.read()
+            audio_bytes = audio_data.getvalue()
 
             detected_scores = process_bulk_audio(audio_bytes, candidates_dict) 
 

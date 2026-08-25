@@ -23,18 +23,39 @@ def load_dlib_models():
 
 
 def get_face_embeddings(image_np):
-    detector, sp, facerec = load_dlib_models()
-    faces = detector(image_np, 1) # 2
+    try:
+        # Safety check: dlib expects 3-channel (RGB) images or grayscale.
+        # If image has 4 channels (RGBA), slice it to 3 channels.
+        if len(image_np.shape) == 3 and image_np.shape[2] == 4:
+            image_np = image_np[:, :, :3]
+        elif len(image_np.shape) == 2:
+            # Grayscale to RGB
+            image_np = np.stack((image_np,)*3, axis=-1)
 
-    encodings = []
+        # Performance optimization: Resize very large images to max dimension of 1600
+        max_dim = 1600
+        h, w = image_np.shape[:2]
+        if max(h, w) > max_dim:
+            scale = max_dim / max(h, w)
+            new_w = int(w * scale)
+            new_h = int(h * scale)
+            from PIL import Image
+            img = Image.fromarray(image_np)
+            img = img.resize((new_w, new_h), Image.Resampling.LANCZOS)
+            image_np = np.array(img)
 
-    for face in faces:
-        shape = sp(image_np, face)
-        face_descriptor = facerec.compute_face_descriptor(image_np, shape, 1)
+        detector, sp, facerec = load_dlib_models()
+        faces = detector(image_np, 1)
 
-        encodings.append(np.array(face_descriptor))
-
-    return encodings
+        encodings = []
+        for face in faces:
+            shape = sp(image_np, face)
+            face_descriptor = facerec.compute_face_descriptor(image_np, shape, 1)
+            encodings.append(np.array(face_descriptor))
+        return encodings
+    except Exception as e:
+        st.error(f"Error in face embedding extraction: {e}")
+        return []
 
 
 @st.cache_resource
@@ -56,20 +77,27 @@ def get_trained_model():
     if len(X) == 0:
         return None
 
+    # We need at least 2 distinct classes to fit an SVC classifier.
+    # Otherwise, fitting will throw a ValueError.
+    unique_classes = set(y)
+    if len(unique_classes) < 2:
+        return {"clf": None, "X": X, "y": y}
+
     clf = SVC(kernel="linear", probability=True, class_weight="balanced")
 
     try:
         clf.fit(X, y)
+    except Exception:
+        clf = None
 
-    except ValueError:
-        pass
-
-    return {"clf":clf, "X":X, "y":y}
+    return {"clf": clf, "X": X, "y": y}
 
 
 def train_classifier():
-    st.cache_resource.clear()
-    model_data =  get_trained_model()
+    # Optimization: Clear only the get_trained_model cache instead of the entire Streamlit cache.
+    # This prevents reloading heavy dlib and VoiceEncoder models from disk.
+    get_trained_model.clear()
+    model_data = get_trained_model()
     return bool(model_data)
 
 def predict_attendance(class_image_np):
@@ -79,56 +107,67 @@ def predict_attendance(class_image_np):
 
     model_data = get_trained_model()
 
-    # returning matched studends i> predicted_ids of students matched , ii> list of total students of database (student_ids of database), iii> total no. of students in the image (total encodings)
     if not model_data:
         return detected_student, [], len(encodings)
 
-    clf = model_data["clf"]
+    clf = model_data.get("clf")
     X_train = model_data["X"]
     y_train = model_data["y"]
 
-    # database students ids
     all_students = sorted(list(set(y_train)))
 
-    # real time encodings
     for encoding in encodings:
-        if len(all_students) >= 2:   
-            predicted_id = int(clf.predict([encoding])[0])
-            # Get confidence scores from classifier
-            probabilities = clf.predict_proba([encoding])[0]
-            confidence = np.max(probabilities)
-        else: # len = 1 as len = 0 is handled in function get_trained_model
-            predicted_id = int(all_students[0])
-            confidence = 1.0
+        predicted_id = None
+        confidence = 0.0
+        used_fallback = False
 
-        # obtaining exact correct embedding for further validation
-        student_embedding = X_train[y_train.index(predicted_id)]
+        if clf is not None and len(all_students) >= 2:
+            try:
+                predicted_id = int(clf.predict([encoding])[0])
+                probabilities = clf.predict_proba([encoding])[0]
+                confidence = np.max(probabilities)
+            except Exception:
+                used_fallback = True
+        else:
+            used_fallback = True
 
-        # numpy linalg has the capabilities to perform operations even on embeddings i.e. vectors also on lists or array converted to np.array()
-        best_match_score = np.linalg.norm(student_embedding - encoding)
+        if used_fallback:
+            # Distance-based matching fallback (nearest neighbor matching using L2 distance)
+            best_dist = float('inf')
+            for idx, student_id in enumerate(y_train):
+                dist = np.linalg.norm(X_train[idx] - encoding)
+                if dist < best_dist:
+                    best_dist = dist
+                    predicted_id = student_id
+            
+            # Estimate confidence based on L2 distance.
+            # Dlib distance threshold is 0.6. If distance <= 0.6, confidence is high.
+            confidence = 1.0 if (best_dist <= 0.6) else 0.5
 
-        # Balanced validation: prioritize accuracy for actual matches while filtering clear false positives
+        if predicted_id is not None and predicted_id in y_train:
+            # Find the corresponding embedding for the predicted student to check resemblance
+            student_embedding = X_train[y_train.index(predicted_id)]
+            best_match_score = np.linalg.norm(student_embedding - encoding)
+        else:
+            continue
+
         resemblance_threshold = 0.55
         min_confidence = 0.60
 
         if best_match_score <= resemblance_threshold and confidence >= min_confidence:
             detected_student[predicted_id] = True
         elif best_match_score <= 0.50 and len(all_students) >= 2:
-            # Very strong match (distance <= 0.50) should be accepted even with moderate confidence
-            if len(all_students) >= 2:
-                # Verify it's clearly the best match
-                distances = []
-                for student_id in all_students:
+            # Verify it's clearly the best match
+            distances = []
+            for student_id in all_students:
+                if student_id in y_train:
                     student_emb = X_train[y_train.index(student_id)]
                     dist = np.linalg.norm(student_emb - encoding)
                     distances.append((student_id, dist))
-                
+            
+            if distances:
                 distances.sort(key=lambda x: x[1])
-                
                 if distances[0][0] == predicted_id:
                     detected_student[predicted_id] = True
-            else:
-                detected_student[predicted_id] = True
 
-    # returning matched studends i> dictionary predicted_ids of students matched , ii> list of all students ids of all students in database (student_ids of database), iii> total no. of students in the image (length of all encodings array)
     return detected_student, all_students, len(encodings)

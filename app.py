@@ -1,5 +1,20 @@
 # Trigger Streamlit Cloud redeployment after branch restoration
 import streamlit as st
+
+# Global monkeypatch for st.space to avoid AttributeError in other screens
+def space(size="small"):
+    heights = {
+        "xxsmall": 5,
+        "xsmall": 10,
+        "small": 15,
+        "medium": 30,
+        "large": 50,
+    }
+    h = heights.get(size, 15)
+    st.markdown(f"<div style='height: {h}px;'></div>", unsafe_allow_html=True)
+
+st.space = space
+
 from src.screens.home_screen import home_screen
 from src.screens.student_screen import student_screen
 from src.screens.teacher_screen import teacher_screen

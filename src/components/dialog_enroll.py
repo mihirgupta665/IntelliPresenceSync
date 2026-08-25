@@ -19,12 +19,14 @@ def enroll_dialog():
 
                 check = execute_with_retries(supabase.table("subject_students").select("*").eq("subject_id", subject["subject_id"]).eq("student_id", student_id))
                 if check.data:
-                    st.warning(f"{student_name} is already enrolled in subject {subject["name"]}")
+                    st.warning(f"{student_name} is already enrolled in subject {subject['name']}")
                 else:
                     enroll_student_to_subject(student_id, subject["subject_id"])
-                    st.success(f"{student_name} is successfully enrolled in subject {subject["name"]}")
+                    st.success(f"{student_name} is successfully enrolled in subject {subject['name']}")
                     time.sleep(1)
                     st.rerun()
+            else:
+                st.error(f"Subject with code '{join_code}' not found!")
 
         else:
             st.warning("Please enter a subject code") 
